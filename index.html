@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- REPLACE: your name in the <title> -->
+<title>Animesh — Front-end developer</title>
+<meta name="description" content="Front-end developer with a designer's eye. I build clean, responsive websites from your designs." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF8;
+    --ink:#17171A;
+    --soft:#56565C;
+    --line:#E5E5DF;
+    --accent:#2B44E0;
+    --accent-soft:#EDEFFE;
+    --display:'Space Grotesk',system-ui,sans-serif;
+    --body:'IBM Plex Sans',system-ui,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    --max:1060px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;color:var(--accent)}
+
+  /* header */
+  header{position:sticky;top:0;z-index:20;background:rgba(250,250,248,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:-.01em}
+  .brand span{color:var(--accent)}
+  nav{display:flex;gap:26px;font-family:var(--mono);font-size:13px}
+  nav a{color:var(--soft);transition:color .15s}
+  nav a:hover{color:var(--ink)}
+
+  /* buttons */
+  .btn{font-family:var(--mono);font-size:13.5px;font-weight:500;padding:12px 20px;border-radius:8px;border:1px solid var(--ink);transition:background .15s,color .15s,border-color .15s;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+  .btn .a{font-size:15px;line-height:1}
+  .btn-solid{background:var(--ink);color:var(--bg)}
+  .btn-solid:hover{background:var(--accent);border-color:var(--accent)}
+  .btn-ghost:hover{background:var(--ink);color:var(--bg)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  /* hero */
+  .hero{padding:104px 0 92px}
+  .hero .eyebrow{display:block;margin-bottom:22px}
+  .hero h1{font-family:var(--display);font-weight:700;font-size:clamp(33px,6vw,58px);line-height:1.05;letter-spacing:-.022em;max-width:15ch}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .lede{margin-top:24px;font-size:clamp(17px,2.1vw,20px);color:var(--soft);max-width:48ch}
+  .cta-row{margin-top:40px;display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+
+  /* sections */
+  section{padding:74px 0;border-top:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:44px}
+  .sec-head h2{font-family:var(--display);font-weight:500;font-size:clamp(21px,3vw,28px);letter-spacing:-.01em;white-space:nowrap}
+  .rule{flex:1;height:1px;background:var(--line)}
+
+  /* project */
+  .frame{position:relative;padding:16px}
+  .frame::before,.frame::after,.frame i{position:absolute;width:13px;height:13px;border:0 solid var(--accent);content:""}
+  .frame::before{top:0;left:0;border-top-width:1.5px;border-left-width:1.5px}
+  .frame::after{top:0;right:0;border-top-width:1.5px;border-right-width:1.5px}
+  .frame i.bl{bottom:0;left:0;border-bottom-width:1.5px;border-left-width:1.5px}
+  .frame i.br{bottom:0;right:0;border-bottom-width:1.5px;border-right-width:1.5px}
+  .shot-wrap{position:relative;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;aspect-ratio:16/10}
+  .shot-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;color:var(--soft);background:
+    linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 100%,
+    var(--accent-soft)}
+  .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+  .shot.missing{opacity:0}
+  .meta{margin-top:30px;max-width:60ch}
+  .meta h3{font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:-.01em}
+  .meta p{margin-top:12px;color:var(--soft)}
+  .tags{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-family:var(--mono);font-size:12px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+  .links{margin-top:24px;display:flex;gap:13px;flex-wrap:wrap}
+  .more{margin-top:30px;font-family:var(--mono);font-size:12.5px;color:var(--soft)}
+
+  /* about */
+  .about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;align-items:start}
+  .about p{font-size:18px;max-width:54ch}
+  .about p+p{margin-top:18px}
+  .toolbox{font-family:var(--mono);font-size:13px;color:var(--soft);border-left:1px solid var(--line);padding-left:22px}
+  .toolbox b{display:block;color:var(--ink);font-weight:500;margin-bottom:12px;font-size:12px}
+  .toolbox span{display:block;padding:3px 0}
+
+  /* contact */
+  .contact p{font-size:clamp(20px,2.6vw,26px);font-family:var(--display);font-weight:500;letter-spacing:-.01em;max-width:20ch;line-height:1.25}
+  .contact .row{margin-top:32px;display:flex;gap:13px;align-items:center;flex-wrap:wrap}
+  .social{font-family:var(--mono);font-size:13.5px;color:var(--soft);transition:color .15s}
+  .social:hover{color:var(--accent)}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:28px 0}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--soft)}
+
+  @media (max-width:640px){
+    nav{display:none}
+    .hero{padding:72px 0 64px}
+    section{padding:58px 0}
+    .sec-head{margin-bottom:32px}
+    .about-grid{grid-template-columns:1fr;gap:32px}
+    .toolbox{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:22px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.3,1) forwards}
+    @keyframes rise{to{opacity:1;transform:none}}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <!-- REPLACE: your name / initials -->
+    <span class="brand">animesh<span>.dev</span></span>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="border-top:0">
+    <div class="wrap reveal">
+      <span class="eyebrow">front-end developer · designer</span>
+      <h1>I build clean, responsive websites from your <em>designs</em>.</h1>
+      <p class="lede">A front-end developer with a designer's eye — I turn a PSD or Figma file into a fast, pixel-faithful, fully responsive site.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#contact">Get in touch</a>
+        <!-- REPLACE href with your GitHub if different -->
+        <a class="btn btn-ghost" href="https://github.com/adsumit" target="_blank" rel="noopener">GitHub <span class="a">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">selected work</span><span class="rule"></span></div>
+
+      <div class="frame">
+        <i class="bl"></i><i class="br"></i>
+        <div class="shot-wrap">
+          <!-- REPLACE: add a file named bazinger.png next to this page (a screenshot of the live site) -->
+          <img class="shot" src="bazinger.png" alt="Bazinger — a responsive website hand-built from a PSD design" onerror="this.classList.add('missing')">
+          <!--<div class="shot-ph">add&nbsp;<b style="color:var(--accent);font-weight:500">&nbsp;bazinger.png&nbsp;</b>&nbsp;→ screenshot of the live site</div>-->
+        </div>
+      </div>
+
+      <div class="meta">
+        <h3>Bazinger</h3>
+        <p>A pixel-faithful build from a PSD design — first hand-coded to match the original exactly, then rebuilt to be fully responsive across phone, tablet, and desktop.</p>
+        <div class="tags">
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">Responsive layout</span>
+          <span class="tag">Git</span>
+        </div>
+        <div class="links">
+          <!-- REPLACE both hrefs with your real live URL and repo URL -->
+          <a class="btn btn-solid" href="https://adsumit.github.io/bazinger-psd-to-html" target="_blank" rel="noopener">View live <span class="a">↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/adsumit/bazinger-psd-to-html" target="_blank" rel="noopener">Source <span class="a">↗</span></a>
+        </div>
+      </div>
+
+      <p class="more">// more projects land here as you build them</p>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">about</span><span class="rule"></span></div>
+      <div class="about-grid">
+        <div>
+          <p>I started in design — Photoshop, pixels, and a slightly obsessive eye for whether something sits one pixel off. Then I learned to build the things I'd been designing: HTML, CSS, responsive layouts, and the JavaScript that brings them to life.</p>
+          <p>What you get is a developer who treats your design as something to honour exactly, not approximate — and who cares as much about how it looks as how it's coded.</p>
+        </div>
+        <div class="toolbox">
+          <b>tools</b>
+          <span>HTML / CSS</span>
+          <span>JavaScript</span>
+          <span>Responsive design</span>
+          <span>Git / GitHub</span>
+          <span>Figma / Photoshop</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="sec-head"><span class="eyebrow">get in touch</span><span class="rule"></span></div>
+      <p>Available for remote and freelance front-end work.</p>
+      <div class="row">
+        <!-- REPLACE: your real email -->
+        <a class="btn btn-solid" href="mailto:adsumit@live.com">adsumit@live.com</a>
+        <a class="social" href="https://github.com/adsumit" target="_blank" rel="noopener">GitHub ↗</a>
+        <!-- REPLACE or remove: your LinkedIn -->
+        <a class="social" href="https://www.linkedin.com/in/adsumit/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <!-- REPLACE: your name -->
+    <span>designed and built by Animesh</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
